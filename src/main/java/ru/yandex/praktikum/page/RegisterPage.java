@@ -1,0 +1,55 @@
+package ru.yandex.praktikum.page;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+
+public class RegisterPage {
+    public WebDriver driver;
+
+    public RegisterPage(WebDriver driver) {
+        this.driver = driver;
+    }
+
+    // ЛОКАТОРЫ
+
+    private By nameField = By.xpath("//label[text()='Имя']/following-sibling::input");
+    private By emailField = By.xpath("//label[text()='Email']/following-sibling::input");
+    private By passwordField = By.xpath("//input[@name='Пароль']");
+    private By registerButton = By.xpath("//button[text()='Зарегистрироваться']");
+    private By loginLink = By.xpath("//a[text()='Войти']");
+    private By incorrectPasswordError = By.xpath("//p[text()='Некорректный пароль']");
+
+
+    // МЕТОДЫ
+    public void setName(String name) {
+        driver.findElement(nameField).sendKeys(name);
+    }
+
+    public void setEmail(String email) {
+        driver.findElement(emailField).sendKeys(email);
+    }
+
+    public void setPassword(String password) {
+        driver.findElement(passwordField).sendKeys(password);
+    }
+
+    public void clickRegisterButton() {
+        driver.findElement(registerButton).click();
+    }
+
+    public void registerUser(String name, String email, String password) {
+        setName(name);
+        setEmail(email);
+        setPassword(password);
+        clickRegisterButton();
+    }
+
+    public boolean isIncorrectPasswordErrorDisplayed() {
+        return driver.findElement(incorrectPasswordError).isDisplayed();
+    }
+
+    public void clickLoginLink() {
+        driver.findElement(loginLink).click();
+    }
+
+}
