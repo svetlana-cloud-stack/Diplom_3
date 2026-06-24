@@ -5,6 +5,8 @@ public class UserData {
     public static final String BASE_URI = "https://stellarburgers.education-services.ru";
 
     // Данные пользователя
+    public static final String EMAIL =
+            "sveta" + System.currentTimeMillis() + "@ya.ru";
     public static final String PASSWORD = "123456";
     public static final String NAME = "Sveta";
 

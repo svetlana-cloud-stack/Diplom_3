@@ -34,4 +34,25 @@ public class LoginPage {
         return driver.findElement(loginButton).isDisplayed();
     }
 
+    public void setEmail(String email) {
+        driver.findElement(emailField).sendKeys(email);
+    }
+
+    public void setPassword(String password) {
+        driver.findElement(passwordFiled).sendKeys(password);
+    }
+
+    public void clickLoginButton() {
+        driver.findElement(loginButton).click();
+    }
+
+    public void login(String email, String password) {
+        setEmail(email);
+        setPassword(password);
+        clickLoginButton();
+    }
+
+    public void clickResetPasswordLink() {
+        driver.findElement(resetPasswordLink).click();
+    }
 }
