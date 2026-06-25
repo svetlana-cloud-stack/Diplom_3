@@ -5,6 +5,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import ru.yandex.praktikum.page.MainPage;
 
+
 import static data.UserData.BASE_URI;
 
 public class BaseUITest {
@@ -17,6 +18,8 @@ public class BaseUITest {
         RestAssured.baseURI = BASE_URI;
 
         driver = new ChromeDriver();
+//        driver.manage().window().maximize();
+
         mainPage = new MainPage(driver);
     }
 

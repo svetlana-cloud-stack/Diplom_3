@@ -5,6 +5,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
+import org.openqa.selenium.JavascriptExecutor;
 
 public class MainPage {
     public WebDriver driver;
@@ -15,19 +16,23 @@ public class MainPage {
 
     // ЛОКАТОРЫ
 
-    // кнопка "Войти в аккаунт"
     private By loginAccountButton = By.xpath("//button[contains(text(),'Войти в аккаунт')]");
     private By myProfileBtn = By.xpath("//p[text()='Личный Кабинет']");
     private By orderButton = By.xpath("//button[contains(text(),'Оформить заказ')]");
+    private By bunsTab = By.xpath("//span[text()='Булки']");
+    private By saucesTab = By.xpath("//span[text()='Соусы']");
+    private By fillingsTab = By.xpath("//span[text()='Начинки']");
+    private By activeTab =
+            By.xpath("//div[contains(@class,'tab_tab_type_current')]/span");
+
 
     // МЕТОДЫ
 
-    // открыть главную страницу
+
     public void openPage() {
         driver.get("https://stellarburgers.education-services.ru/");
     }
 
-    // клик по кнопке "Войти в аккаунт"
     public void clickLoginAccountButton() {
         driver.findElement(loginAccountButton).click();
     }
@@ -40,6 +45,25 @@ public class MainPage {
         new WebDriverWait(driver, Duration.ofSeconds(10))
                 .until(ExpectedConditions.visibilityOfElementLocated(orderButton));
         return driver.findElement(orderButton).isDisplayed();
+    }
+
+    public void clickBunsTab() {
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.visibilityOfElementLocated(bunsTab));
+        ((JavascriptExecutor) driver)
+                .executeScript("arguments[0].click();", driver.findElement(bunsTab));
+    }
+
+    public void clickSaucesTab() {
+        driver.findElement(saucesTab).click(); }
+
+    public void clickFillingsTab() { driver.findElement(fillingsTab).click(); }
+
+    public String getActiveTabText() { return driver.findElement(activeTab).getText(); }
+
+    public void waitActiveTabText(String text) {
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.textToBe(activeTab, text));
     }
 
 }

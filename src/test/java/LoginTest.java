@@ -1,4 +1,6 @@
 import data.UserData;
+import io.qameta.allure.Description;
+import io.qameta.allure.junit4.DisplayName;
 import io.restassured.response.Response;
 import model.UserCredentials;
 import model.UserModel;
@@ -41,6 +43,8 @@ public class LoginTest extends BaseUITest {
     }
 
     @Test
+    @DisplayName("Вход через кнопку Войти в аккаунт")
+    @Description("Проверка успешного входа пользователя по кнопке Войти в аккаунт на главной странице")
     public void loginFromMainPageButtonTest() {
         MainPage mainPage = new MainPage(driver);
         LoginPage loginPage = new LoginPage(driver);
@@ -54,6 +58,8 @@ public class LoginTest extends BaseUITest {
     }
 
     @Test
+    @DisplayName("Вход через Личный кабинет")
+    @Description("Проверка успешного входа пользователя через кнопку Личный кабинет")
     public void loginFromPersonalAccountButtonTest() {
         MainPage mainPage = new MainPage(driver);
         LoginPage loginPage = new LoginPage(driver);
@@ -67,6 +73,8 @@ public class LoginTest extends BaseUITest {
     }
 
     @Test
+    @DisplayName("Вход через форму регистрации")
+    @Description("Проверка успешного входа пользователя через ссылку Войти на странице регистрации")
     public void loginFromRegistrationFormTest() {
         MainPage mainPage = new MainPage(driver);
         LoginPage loginPage = new LoginPage(driver);
@@ -83,6 +91,8 @@ public class LoginTest extends BaseUITest {
     }
 
     @Test
+    @DisplayName("Вход через восстановление пароля")
+    @Description("Проверка успешного входа пользователя через ссылку Войти на странице восстановления пароля")
     public void loginFromPasswordResetFormTest() {
         MainPage mainPage = new MainPage(driver);
         LoginPage loginPage = new LoginPage(driver);
