@@ -18,7 +18,7 @@ public class BaseUITest {
         RestAssured.baseURI = BASE_URI;
 
         driver = new ChromeDriver();
-//        driver.manage().window().maximize();
+        driver.manage().window().maximize();
 
         mainPage = new MainPage(driver);
     }

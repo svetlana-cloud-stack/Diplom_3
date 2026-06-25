@@ -16,7 +16,7 @@ public class ConstructorTest extends BaseUITest {
         mainPage.clickSaucesTab();
         mainPage.waitActiveTabText("Соусы");
         mainPage.clickBunsTab();
-
+        mainPage.waitActiveTabText("Булки");
 
         Assert.assertEquals("Булки", mainPage.getActiveTabText());
     }
