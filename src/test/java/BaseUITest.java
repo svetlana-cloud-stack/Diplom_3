@@ -6,6 +6,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import ru.yandex.praktikum.page.MainPage;
 
 
+
 import static data.UserData.BASE_URI;
 
 public class BaseUITest {
@@ -17,9 +18,12 @@ public class BaseUITest {
     public void setUp() {
         RestAssured.baseURI = BASE_URI;
 
+//  Для запуска тестов в Яндекс Браузере:
+//        System.setProperty("webdriver.chrome.driver",
+//                "C:\\Users\\galin\\Desktop\\yandexdriver.exe");
+
         driver = new ChromeDriver();
         driver.manage().window().maximize();
-
         mainPage = new MainPage(driver);
     }
 

@@ -29,7 +29,7 @@ public class ConstructorTest extends BaseUITest {
 
         mainPage.openPage();
         mainPage.clickSaucesTab();
-//        mainPage.waitActiveTabText("Соусы");
+
 
         Assert.assertEquals("Соусы", mainPage.getActiveTabText());
     }
@@ -42,7 +42,7 @@ public class ConstructorTest extends BaseUITest {
 
         mainPage.openPage();
         mainPage.clickFillingsTab();
-//        mainPage.waitActiveTabText("Начинки");
+
 
         Assert.assertEquals("Начинки", mainPage.getActiveTabText());
     }

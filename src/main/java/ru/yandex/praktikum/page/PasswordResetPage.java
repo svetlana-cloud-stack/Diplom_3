@@ -7,12 +7,12 @@ public class PasswordResetPage {
 
     private final WebDriver driver;
 
-    private final By loginLink =
-            By.xpath("//a[text()='Войти']");
-
     public PasswordResetPage(WebDriver driver) {
         this.driver = driver;
     }
+
+    private final By loginLink =
+            By.xpath("//a[text()='Войти']");
 
     public void clickLoginLink() {
         driver.findElement(loginLink).click();

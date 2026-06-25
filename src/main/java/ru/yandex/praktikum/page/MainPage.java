@@ -19,6 +19,7 @@ public class MainPage {
     private By loginAccountButton = By.xpath("//button[contains(text(),'Войти в аккаунт')]");
     private By myProfileBtn = By.xpath("//p[text()='Личный Кабинет']");
     private By orderButton = By.xpath("//button[contains(text(),'Оформить заказ')]");
+
     private By bunsTab = By.xpath("//span[text()='Булки']");
     private By saucesTab = By.xpath("//span[text()='Соусы']");
     private By fillingsTab = By.xpath("//span[text()='Начинки']");
@@ -33,14 +34,18 @@ public class MainPage {
         driver.get("https://stellarburgers.education-services.ru/");
     }
 
+
     public void clickLoginAccountButton() {
-        driver.findElement(loginAccountButton).click();
+    new WebDriverWait(driver, Duration.ofSeconds(10))
+            .until(ExpectedConditions.elementToBeClickable(loginAccountButton))
+            .click();
     }
 
     public void clickMyProfileBtn() {
-        driver.findElement(myProfileBtn).click();
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+            .until(ExpectedConditions.elementToBeClickable(myProfileBtn))
+            .click();
     }
-
     public boolean isOrderButtonDisplayed() {
         new WebDriverWait(driver, Duration.ofSeconds(10))
                 .until(ExpectedConditions.visibilityOfElementLocated(orderButton));

@@ -18,13 +18,13 @@ public class LoginPage {
     private By passwordFiled = By.xpath("//input[@name='Пароль']");
     private By loginButton = By.xpath("//button[text()='Войти']");
 
-    // ссылка "Зарегистрироваться"
+
     private By registerLink = By.xpath("//a[contains(text(),'Зарегистрироваться')]");
     private By resetPasswordLink = By.xpath("//a[contains(text(),'Восстановить пароль')]");
 
     // МЕТОДЫ
 
-    // клик по ссылке "Зарегистрироваться"
+
     public void clickRegisterLink() {
         driver.findElement(registerLink).click();
     }
