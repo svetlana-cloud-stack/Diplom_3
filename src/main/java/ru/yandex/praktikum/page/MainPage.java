@@ -6,6 +6,8 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 import org.openqa.selenium.JavascriptExecutor;
+import io.qameta.allure.Step;
+
 
 public class MainPage {
     public WebDriver driver;
@@ -29,29 +31,33 @@ public class MainPage {
 
     // МЕТОДЫ
 
-
+    @Step("Открыть главную страницу")
     public void openPage() {
         driver.get("https://stellarburgers.education-services.ru/");
     }
 
-
+    @Step("Нажать кнопку 'Войти в аккаунт'")
     public void clickLoginAccountButton() {
-    new WebDriverWait(driver, Duration.ofSeconds(10))
-            .until(ExpectedConditions.elementToBeClickable(loginAccountButton))
-            .click();
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.elementToBeClickable(loginAccountButton))
+                .click();
     }
 
+    @Step("Нажать кнопку 'Личный кабинет'")
     public void clickMyProfileBtn() {
         new WebDriverWait(driver, Duration.ofSeconds(10))
-            .until(ExpectedConditions.elementToBeClickable(myProfileBtn))
-            .click();
+                .until(ExpectedConditions.elementToBeClickable(myProfileBtn))
+                .click();
     }
+
+
     public boolean isOrderButtonDisplayed() {
         new WebDriverWait(driver, Duration.ofSeconds(10))
                 .until(ExpectedConditions.visibilityOfElementLocated(orderButton));
         return driver.findElement(orderButton).isDisplayed();
     }
 
+    @Step("Нажать вкладку 'Булки'")
     public void clickBunsTab() {
         new WebDriverWait(driver, Duration.ofSeconds(10))
                 .until(ExpectedConditions.visibilityOfElementLocated(bunsTab));
@@ -59,13 +65,16 @@ public class MainPage {
                 .executeScript("arguments[0].click();", driver.findElement(bunsTab));
     }
 
+    @Step("Нажать вкладку 'Соусы'")
     public void clickSaucesTab() {
         driver.findElement(saucesTab).click(); }
 
+    @Step("Нажать вкладку 'Начинки'")
     public void clickFillingsTab() { driver.findElement(fillingsTab).click(); }
 
     public String getActiveTabText() { return driver.findElement(activeTab).getText(); }
 
+    @Step("Дождаться активной вкладки: {text}")
     public void waitActiveTabText(String text) {
         new WebDriverWait(driver, Duration.ofSeconds(10))
                 .until(ExpectedConditions.textToBe(activeTab, text));

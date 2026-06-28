@@ -5,6 +5,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
+import io.qameta.allure.Step;
 
 public class LoginPage {
     public WebDriver driver;
@@ -24,7 +25,7 @@ public class LoginPage {
 
     // МЕТОДЫ
 
-
+    @Step("Перейти к регистрации")
     public void clickRegisterLink() {
         driver.findElement(registerLink).click();
     }
@@ -34,24 +35,29 @@ public class LoginPage {
         return driver.findElement(loginButton).isDisplayed();
     }
 
+    @Step("Ввести email: {email}")
     public void setEmail(String email) {
         driver.findElement(emailField).sendKeys(email);
     }
 
+    @Step("Ввести пароль")
     public void setPassword(String password) {
         driver.findElement(passwordFiled).sendKeys(password);
     }
 
+    @Step("Нажать кнопку 'Войти'")
     public void clickLoginButton() {
         driver.findElement(loginButton).click();
     }
 
+    @Step("Выполнить вход")
     public void login(String email, String password) {
         setEmail(email);
         setPassword(password);
         clickLoginButton();
     }
 
+    @Step("Перейти к восстановлению пароля")
     public void clickResetPasswordLink() {
         driver.findElement(resetPasswordLink).click();
     }
